@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+            background:linear-gradient(135deg,#667eea,#764ba2);
+        }
+
+        .container{
+            background:#fff;
+            padding:30px;
+            border-radius:15px;
+            width:400px;
+            text-align:center;
+            box-shadow:0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            margin-bottom:20px;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin:10px 0;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        button{
+            padding:10px 20px;
+            background:#667eea;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#5563d6;
+        }
+
+        .password-box{
+            margin-top:20px;
+            padding:10px;
+            border:1px solid #ddd;
+            border-radius:5px;
+            word-break:break-all;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Password Generator</h1>
+
+    <input type="number" id="length" placeholder="Password Length" min="4" max="50">
+
+    <button onclick="generatePassword()">Generate Password</button>
+
+    <div class="password-box" id="result">
+        Your password will appear here
+    </div>
+</div>
+
+<script>
+function generatePassword() {
+    const length = document.getElementById("length").value;
+
+    const chars =
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+";
+
+    let password = "";
+
+    for(let i = 0; i < length; i++) {
+        const randomIndex = Math.floor(Math.random() * chars.length);
+        password += chars[randomIndex];
+    }
+
+    document.getElementById("result").innerText = password;
+}
+</script>
+
+</body>
+</html>
